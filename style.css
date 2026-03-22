@@ -1,8 +1,4 @@
-/* ===========================
-   CSS Variables / Design Tokens
-   =========================== */
 :root {
-    /* Colors */
     --bg-primary: #0a0a1a;
     --bg-secondary: #12122a;
     --bg-card: #1a1a3e;
@@ -20,11 +16,9 @@
     --danger: #ef4444;
     --success: #22c55e;
 
-    /* Typography */
     --font-heading: 'Outfit', sans-serif;
     --font-body: 'Inter', sans-serif;
 
-    /* Spacing */
     --space-xs: 0.25rem;
     --space-sm: 0.5rem;
     --space-md: 1rem;
@@ -32,25 +26,19 @@
     --space-xl: 2rem;
     --space-2xl: 3rem;
 
-    /* Border Radius */
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 16px;
     --radius-xl: 20px;
 
-    /* Shadows */
     --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
     --shadow-glow: 0 0 20px rgba(124, 58, 237, 0.15);
     --shadow-hover: 0 8px 40px rgba(124, 58, 237, 0.25);
 
-    /* Transitions */
     --transition-fast: 0.2s ease;
     --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ===========================
-   Reset & Base Styles
-   =========================== */
 *,
 *::before,
 *::after {
@@ -90,9 +78,6 @@ img {
     display: block;
 }
 
-/* ===========================
-   Header
-   =========================== */
 #site-header {
     background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
     border-bottom: 1px solid var(--border-subtle);
@@ -139,9 +124,6 @@ img {
     font-weight: 300;
 }
 
-/* ===========================
-   Filter Bar
-   =========================== */
 #filter-bar {
     background: var(--bg-glass);
     backdrop-filter: blur(16px);
@@ -210,9 +192,6 @@ img {
     align-items: flex-end;
 }
 
-/* ===========================
-   Buttons
-   =========================== */
 .btn {
     font-family: var(--font-heading);
     font-size: 0.85rem;
@@ -259,9 +238,6 @@ img {
     box-shadow: 0 2px 10px rgba(124, 58, 237, 0.3);
 }
 
-/* ===========================
-   Main Content
-   =========================== */
 #main-content {
     max-width: 1280px;
     margin: 0 auto;
@@ -286,18 +262,12 @@ img {
     margin-top: var(--space-xs);
 }
 
-/* ===========================
-   Anime Card Grid
-   =========================== */
 .anime-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: var(--space-lg);
 }
 
-/* ===========================
-   Anime Card
-   =========================== */
 .anime-card {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
@@ -410,7 +380,6 @@ img {
     white-space: nowrap;
 }
 
-/* Synopsis Toggle */
 .anime-card-synopsis {
     border-top: 1px solid var(--border-subtle);
     margin-top: var(--space-sm);
@@ -461,9 +430,6 @@ img {
     margin-top: var(--space-sm);
 }
 
-/* ===========================
-   Loading State
-   =========================== */
 .loading-container {
     display: flex;
     flex-direction: column;
@@ -487,7 +453,6 @@ img {
     to { transform: rotate(360deg); }
 }
 
-/* Skeleton Cards */
 .skeleton-card {
     background: var(--bg-card);
     border-radius: var(--radius-lg);
@@ -525,9 +490,6 @@ img {
     100% { background-position: -200% 0; }
 }
 
-/* ===========================
-   Error State
-   =========================== */
 .error-container {
     text-align: center;
     padding: var(--space-2xl);
@@ -539,18 +501,12 @@ img {
     margin-bottom: var(--space-md);
 }
 
-/* ===========================
-   Load More
-   =========================== */
 .load-more-container {
     display: flex;
     justify-content: center;
     padding: var(--space-2xl) 0;
 }
 
-/* ===========================
-   Footer
-   =========================== */
 #site-footer {
     background: var(--bg-secondary);
     border-top: 1px solid var(--border-subtle);
@@ -565,9 +521,6 @@ img {
     margin-bottom: var(--space-xs);
 }
 
-/* ===========================
-   Responsive Design
-   =========================== */
 @media (max-width: 768px) {
     .filter-content {
         flex-direction: column;

@@ -1,22 +1,14 @@
-// ===========================
-// Anime Next Watch Generator
-// Uses Jikan API v4 (https://api.jikan.moe/v4)
-// ===========================
-
-// --- API Configuration ---
 const API_BASE = 'https://api.jikan.moe/v4';
-const RATE_LIMIT_MS = 1000; // Jikan allows ~3 req/sec, we play safe
+const RATE_LIMIT_MS = 1000;
 
-// --- State ---
 let currentPage = 1;
-let currentMode = 'trending'; // 'trending' | 'genre' | 'search' | 'toprated'
+let currentMode = 'trending';
 let currentGenreId = '';
 let currentSearchQuery = '';
 let isLoading = false;
 let hasNextPage = false;
 let lastRequestTime = 0;
 
-// --- DOM Elements ---
 const animeGrid = document.getElementById('anime-grid');
 const loadingEl = document.getElementById('loading');
 const errorEl = document.getElementById('error-message');
@@ -30,9 +22,6 @@ const resultsTitle = document.getElementById('results-title');
 const resultsCount = document.getElementById('results-count');
 const btnRetry = document.getElementById('btn-retry');
 
-// ===========================
-// Rate-limited Fetch
-// ===========================
 async function rateLimitedFetch(url) {
     const now = Date.now();
     const timeSinceLastRequest = now - lastRequestTime;
@@ -53,45 +42,31 @@ async function rateLimitedFetch(url) {
     return response.json();
 }
 
-// ===========================
-// API Functions
-// ===========================
-
-// Fetch top/trending anime
 async function fetchTopAnime(page = 1) {
     const url = `${API_BASE}/top/anime?page=${page}&limit=20`;
     return rateLimitedFetch(url);
 }
 
-// Fetch anime by genre
 async function fetchAnimeByGenre(genreId, page = 1) {
     const url = `${API_BASE}/anime?genres=${genreId}&order_by=score&sort=desc&page=${page}&limit=20`;
     return rateLimitedFetch(url);
 }
 
-// Search anime by name
 async function searchAnime(query, page = 1) {
     const url = `${API_BASE}/anime?q=${encodeURIComponent(query)}&order_by=score&sort=desc&page=${page}&limit=20`;
     return rateLimitedFetch(url);
 }
 
-// Fetch all genres
 async function fetchGenres() {
     const url = `${API_BASE}/genres/anime`;
     return rateLimitedFetch(url);
 }
 
-// ===========================
-// Rendering Functions
-// ===========================
-
-// Create a single anime card element
 function createAnimeCard(anime, index) {
     const card = document.createElement('div');
     card.classList.add('anime-card');
     card.style.animationDelay = `${index * 0.05}s`;
 
-    // Get data safely
     const title = anime.title_english || anime.title || 'Unknown Title';
     const imageUrl = anime.images?.jpg?.large_image_url || anime.images?.jpg?.image_url || '';
     const score = anime.score ? anime.score.toFixed(2) : 'N/A';
@@ -130,7 +105,6 @@ function createAnimeCard(anime, index) {
     return card;
 }
 
-// Render anime cards into the grid
 function renderAnimeCards(animeList, append = false) {
     if (!append) {
         animeGrid.innerHTML = '';
@@ -144,7 +118,6 @@ function renderAnimeCards(animeList, append = false) {
     });
 }
 
-// Show skeleton loading cards
 function showSkeletons(count = 8) {
     animeGrid.innerHTML = '';
     for (let i = 0; i < count; i++) {
@@ -162,9 +135,6 @@ function showSkeletons(count = 8) {
     }
 }
 
-// ===========================
-// Synopsis Toggle
-// ===========================
 function toggleSynopsis(button) {
     const synopsisText = button.nextElementSibling;
     const isOpen = synopsisText.classList.contains('expanded');
@@ -178,9 +148,6 @@ function toggleSynopsis(button) {
     }
 }
 
-// ===========================
-// UI State Management
-// ===========================
 function showLoading() {
     isLoading = true;
     loadingEl.style.display = 'flex';
@@ -235,9 +202,6 @@ function updateActiveButton(mode) {
     }
 }
 
-// ===========================
-// Core Data Loading
-// ===========================
 async function loadAnime(append = false) {
     if (isLoading) return;
 
@@ -280,7 +244,6 @@ async function loadAnime(append = false) {
             loadMoreContainer.style.display = 'none';
         }
 
-        // Update count after render
         const cardCount = animeGrid.querySelectorAll('.anime-card').length;
         if (cardCount > 0) {
             resultsCount.textContent = `Showing ${cardCount} anime`;
@@ -296,9 +259,6 @@ async function loadAnime(append = false) {
     }
 }
 
-// ===========================
-// Genre Loading
-// ===========================
 async function loadGenres() {
     try {
         const data = await fetchGenres();
@@ -312,15 +272,9 @@ async function loadGenres() {
         }
     } catch (error) {
         console.error('Error loading genres:', error);
-        // Genres will just stay as "All Genres" only
     }
 }
 
-// ===========================
-// Event Handlers
-// ===========================
-
-// Trending button
 btnTrending.addEventListener('click', () => {
     if (currentMode === 'trending') return;
     currentMode = 'trending';
@@ -333,7 +287,6 @@ btnTrending.addEventListener('click', () => {
     loadAnime();
 });
 
-// Top Rated button
 btnTopRated.addEventListener('click', () => {
     if (currentMode === 'toprated') return;
     currentMode = 'toprated';
@@ -346,11 +299,9 @@ btnTopRated.addEventListener('click', () => {
     loadAnime();
 });
 
-// Genre selector
 genreSelect.addEventListener('change', () => {
     const genreId = genreSelect.value;
     if (genreId === '') {
-        // All genres → go back to trending
         currentMode = 'trending';
         currentGenreId = '';
         updateActiveButton('trending');
@@ -365,7 +316,6 @@ genreSelect.addEventListener('change', () => {
     loadAnime();
 });
 
-// Search input with debounce
 let searchTimeout;
 searchInput.addEventListener('input', () => {
     clearTimeout(searchTimeout);
@@ -381,7 +331,6 @@ searchInput.addEventListener('input', () => {
             updateActiveButton('search');
             loadAnime();
         } else if (query.length === 0) {
-            // Reset to trending
             currentMode = 'trending';
             currentSearchQuery = '';
             currentPage = 1;
@@ -391,30 +340,23 @@ searchInput.addEventListener('input', () => {
     }, 500);
 });
 
-// Load More button
 btnLoadMore.addEventListener('click', () => {
     if (!hasNextPage || isLoading) return;
     currentPage++;
     loadAnime(true);
 });
 
-// Retry button
 btnRetry.addEventListener('click', () => {
     loadAnime();
 });
 
-// ===========================
-// Initialize App
-// ===========================
 async function init() {
     updateActiveButton('trending');
     loadAnime();
 
-    // Load genres after a small delay to avoid hitting rate limit
     setTimeout(() => {
         loadGenres();
     }, RATE_LIMIT_MS);
 }
 
-// Start the app when DOM is ready
 document.addEventListener('DOMContentLoaded', init);
