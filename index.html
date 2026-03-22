@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anime Next Watch Generator — Discover trending anime, filter by genre or top rated, and find your next binge-worthy series.">
+    <title>Anime Next Watch Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="site-header">
+        <div class="header-content">
+            <h1 id="site-title">🎌 Anime Next Watch</h1>
+            <p id="site-tagline">Can't decide what to watch? Let us help you find your next obsession.</p>
+        </div>
+    </header>
+
+    <!-- Filter Bar -->
+    <section id="filter-bar">
+        <div class="filter-content">
+            <div class="filter-group">
+                <label for="genre-select">Genre</label>
+                <select id="genre-select">
+                    <option value="">All Genres</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="search-input">Search</label>
+                <input type="text" id="search-input" placeholder="Search anime by name...">
+            </div>
+            <div class="filter-actions">
+                <button id="btn-top-rated" class="btn btn-primary">⭐ Top Rated</button>
+                <button id="btn-trending" class="btn btn-secondary">🔥 Trending</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <div id="results-info">
+            <h2 id="results-title">🔥 Trending Anime</h2>
+            <p id="results-count"></p>
+        </div>
+
+        <!-- Loading Skeleton -->
+        <div id="loading" class="loading-container" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading anime...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error-message" class="error-container" style="display: none;">
+            <p>⚠️ Something went wrong. Please try again later.</p>
+            <button id="btn-retry" class="btn btn-primary">Retry</button>
+        </div>
+
+        <!-- Anime Cards Grid -->
+        <div id="anime-grid" class="anime-grid"></div>
+
+        <!-- Load More -->
+        <div id="load-more-container" class="load-more-container" style="display: none;">
+            <button id="btn-load-more" class="btn btn-primary">Load More</button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="site-footer">
+        <p>Data provided by <a href="https://jikan.moe" target="_blank" rel="noopener noreferrer">Jikan API</a> — Unofficial MyAnimeList API</p>
+        <p>&copy; 2026 Anime Next Watch Generator</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
